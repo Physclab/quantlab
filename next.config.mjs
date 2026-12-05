@@ -1,2 +1,16 @@
 /** @type {import('next').NextConfig} */
-export default { reactStrictMode: true };
+const nextConfig = {
+  reactStrictMode: true,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/web/quantlab.html",
+        },
+      ],
+    };
+  },
+};
+
+export default nextConfig;
